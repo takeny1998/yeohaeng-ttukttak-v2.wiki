@@ -84,7 +84,7 @@ public static String createShortUUID() {
 위 코드는 Java로 Base64 URL-safe UUID를 생성하는 예제입니다.
 
 1. 새로운 UUID와 이를 담을 `ByteBuffer`를 생성합니다.
-2. **UUID의 상위 64비트와 하위 64비트를 **``**에 할당합니다.**
+2. UUID의 상위 64비트와 하위 64비트를 `ByteBuffer`에 할당합니다.
 3. `Base64 URL-safe` 인코딩 방식을 사용해 문자열로 변환합니다.
 4. 문자열 끝의 패딩 문자(`=`)를 제거합니다.
 
