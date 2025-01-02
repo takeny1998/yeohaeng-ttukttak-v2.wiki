@@ -148,7 +148,7 @@ public class ServerApplication {
 - `modifyOnCreate`은 생성 이벤트를 수정으로 취급할지 결정하는 옵션입니다. 참이면 생성 시 수정일자 및 수정자 정보가 저장됩니다.
 - `auditorAwareRef` 로 사용자 식별자를 제공하는 빈 이름을 지정할 수 있습니다. 저는 별도로 빈을 등록할 것이기 때문에 지정하지 않았습니다.
 
-
+<br/>
 
 ### 인증 정보 저장하기
 
@@ -182,7 +182,7 @@ public final class AuthenticationContextHolder {
 - 요청 전역에서 손쉽게 접근하기 위해 정적 메소드를 사용했습니다. 정적 클래스이기 때문에 생성자를 `private`로 보호해 인스턴스 생성을 방지했습니다.
 - `ThreadLocal` 은 스레드 저장소 접근을 추상화한 클래스입니다. 멀티 스레드 환경에서 `Thread-Safe` 를 보장하기 때문에 정적 메서드 및 속성으로 사용할 수 있습니다.
 
-
+<br/>
 
 ### 사용자 정보 제공하기
 
@@ -410,6 +410,7 @@ public class MemberAuditorAware implements AuditorAware<Member> {
 
 실제로 위와 같이 `memberRepository.findById(152L)` 로 코드를 바꾸면, 영속성 컨텍스트를 `flush()` 하지 않아 문제가 발생하지 않습니다.
 
+<br/>
 
 ### 문제 상황 해결하기
 
@@ -519,3 +520,4 @@ public class MemberAuditorAware implements AuditorAware<Member> {
 > - https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html
 
 
+<br/>
