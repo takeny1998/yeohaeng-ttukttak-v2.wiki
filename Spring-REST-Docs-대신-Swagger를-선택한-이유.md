@@ -22,8 +22,8 @@
 
 Postman의 **높은 생산성과 접근성 덕분에 이 도구를 선택했습니다.** **API 응답을 예제로 변경할 수 있으며, `publish` 버튼을 통해 퍼블릭 웹에 배포할 수 있습니다.** 모든 기능을 무료로 제공하기 때문에 더욱 매력적인 솔루션이었습니다.
 
-<br/>
-  
+
+
 #### 스키마 정의 기능의 부재
 
 하지만 API의 규모가 커질수록 몇 가지 한계가 드러났습니다. 가장 큰 문제는 스키마(Schema)를 정의할 수 없다는 점이었습니다. 자원을 중점으로 API를 설계하다 보면, 여러 API 응답에서 공통으로 사용하는 스키마가 많습니다.
@@ -68,7 +68,7 @@ Content-Type: application/json
 이에 따라 문서화 도구를 다시 선택하기로 했습니다. 조사해보니, 스프링 프로젝트에서는 Spring REST Docs와 Swagger가 널리 사용되고 있음을 알게 되었습니다.
 
 
-  
+
 ### Swagger vs Spring REST Docs
 
 ![Swagger Documentation](https://swagger.io/docs/_astro/hero-img.CQIKAqF0_1585RE.webp)
@@ -109,7 +109,7 @@ Content-Type: application/json
 
 <br/>
 
-  
+
 ### Spring REST Docs는 API 요청 및 반환 정보만 보증한다
 
 Spring REST Docs는 테스트 코드 기반으로 API 명세의 신뢰성이 높다고 설명했습니다. 하지만 저는 Spring REST Docs가 전체 API 동작을 보증하지 않는다고 생각합니다.
@@ -284,7 +284,7 @@ public class SomeController {
 Swagger를 적용한 예시 코드입니다. 명세를 위한 어노테이션이 방대하고 복잡해 컨트롤러 코드를 이해하기 어렵습니다. 그러나 **아래 방법을 활용하면 해당 단점을 어느 정도 보완할 수 있습니다.**
 
 <br/>
-  
+
 #### springdoc-openapi는 스프링 정보를 기반으로 API 명세를 자동 구성한다
 
 ![Architecture](https://springdoc.org/img/common.png)
@@ -302,7 +302,7 @@ Springdoc은 Swagger를 Spring 환경에서 사용할 수 있도록 도와주는
 하지만 **자동 생성된 명세의 정보가 부족해 어쨌든 어노테이션 등으로 지정해야 한다는 점은 변하지 않습니다.**
 
 <br/>
-  
+
 #### JavaDoc으로 API 명세를 작성할 수 있다
 
 Swagger **어노테이션은 특정 구현(`swagger-core`)에 의존적**입니다. 그러므로 **DTO 등 전 계층에서 사용하는 객체에 적용하기 까다롭습니다**. 만약 구현체가 바뀐다면 모든 코드를 수정해야 하는 상황이 발생할 수 있습니다.
@@ -318,7 +318,7 @@ Swagger **어노테이션은 특정 구현(`swagger-core`)에 의존적**입니�
 > [출처](https://springdoc.org/#javadoc-support)
 
 
-  
+
 공식 문서에 따르면, springdoc은 **JavaDoc 정보를 연동해 API 명세로 제공할 수 있습니다.** JavaDoc을 활용하면 DTO 등 전 계층에서 사용되는 객체에도 쉽게 적용할 수 있습니다.
 
 
