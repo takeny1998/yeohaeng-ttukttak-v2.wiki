@@ -2,7 +2,7 @@
 
 - [ ] 위키 개선하기
   - [x] 위키에 일자별 작업 문서 정리하기
-  - [ ] 일자별 작업 문서 등록 자동화하기
+  - [x] 일자별 작업 문서 등록 자동화하기
     -  사이드바 혹은 캘린더뷰에 등록하게 자동화하기
   - [ ] 사이드바에 기술 포스트 & 작업 문서 정리하기
 - [ ] 기존 포스트 정리하기
@@ -574,6 +574,64 @@ jobs:
 ![image-20250112185503091](assets/image-20250112185503091.png)
 
 정상 실행되었다. 
+
+
+
+```yaml
+name: Generate github wiki sidebar
+
+on: gollum
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}.wiki
+      
+      - uses: actions/setup-node@v4
+
+      - name: List documents
+        run: ls -al
+      
+      - name: Clone sidebar generator
+        run: git clone https://github.com/takeny1998/github-wiki-sidebar-generator.git
+      
+      - name: Get dependency
+        working-directory: ./github-wiki-sidebar-generator
+        run: npm install
+
+      - name: Generate sidebar file
+        working-directory: ./github-wiki-sidebar-generator
+        run: npm run start ../ ../_Sidebar.md
+      
+      - name: Print generated files
+        run: cat _Sidebar.md
+
+      - name: Commit and push changes
+        env:
+          USERNAME: github-actions[bot]
+          EMAIL: github-actions[bot]@users.noreply.github.com
+        run: |
+          git config user.name '${{ env.USERNAME }}'
+          git config user.email '${{ env.EMAIL }}'
+          
+          git diff --quiet || (git add ./_Sidebar.md && git commit -m "Update Sidebar")
+          git push
+
+```
+
+위와 같이 배포 스크립트를 작성했다.
+
+- 이렇게 배포 스크립트를 레파지토리로 분리해 놓으니, 배포 스크립트 Commit하고 Return만 하면 되서 편하다.
+
+
+
+![image-20250112194434740](assets/image-20250112194434740.png)
+
+정상 반영되었다!
 
 
 
